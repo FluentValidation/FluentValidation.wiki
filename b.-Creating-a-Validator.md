@@ -217,7 +217,7 @@ You can optionally include or exclude certain items in the collection from being
         .Where(x => x.Cost != null);
 ```
 
-# RuleSets
+## RuleSets
 
 RuleSets allow you to group validation rules together which can be executed together as a group whilst ignoring other rules:
 
@@ -260,7 +260,7 @@ validator.Validate(person, ruleSet: "default,MyRuleSet")
 
 This would execute rules in the MyRuleSet set, and those rules not in any ruleset.
 
-# A note on performance
+## A note on performance
 
 Instantiation of validators is an expensive process due to the expression tree compilation and parsing within the RuleFor definitions. Because of this, it's recommended that you use validator instances as singletons- once instantiated they should be cached and reused, rather than being instantiated multiple times. Validators do not contain any shared state, so it should also be safe to reuse them in multithreaded scenarios too. 
 
