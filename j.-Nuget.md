@@ -28,5 +28,4 @@ Signed binaries are also available if you need them using the following packages
 * FluentValidation-Signed
 * FluentValidation.Mvc5-signed
 
-As an alternative, please use the unsigned package in conjunction with the StrongNamer package: https://www.nuget.org/packages/StrongNamer/
-
+As an alternative, please use the unsigned package in conjunction with the StrongNamer package: https://www.nuget.org/packages/StrongNamer/ ...which will automatically sign any unsigned nuget packages. 
