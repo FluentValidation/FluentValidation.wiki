@@ -23,7 +23,7 @@ Install-Package FluentValidation.WebApi
 
 ## Signed Packages 
 
-Signed binaries are also available if you need them using the following packages. Note that these are considered legacy, and will likely go away with the next release of FluentValidation. 
+Signed binaries are also available if you need them using the following packages. Note that these are considered legacy, and will likely go away with the next major release of FluentValidation. 
 
 * FluentValidation-Signed
 * FluentValidation.Mvc5-signed
