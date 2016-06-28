@@ -1,3 +1,7 @@
+## Integration with ASP.NET Core
+
+TODO: This needs writing. 
+
 ## Integration with ASP.NET MVC 5
 
 FluentValidation can be integrated with ASP.NET MVC 5 and WebApi (with some limitations). Once enabled, MVC will use FluentValidation to validate objects that are passed in to controller actions by the model binding infrastructure. 
