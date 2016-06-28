@@ -1,6 +1,6 @@
-## Integration with ASP.NET MVC
+## Integration with ASP.NET MVC 5
 
-FluentValidation can be integrated with ASP.NET MVC 4 and WebApi (with some limitations). Once enabled, MVC will use FluentValidation to validate objects that are passed in to controller actions by the model binding infrastructure. 
+FluentValidation can be integrated with ASP.NET MVC 5 and WebApi (with some limitations). Once enabled, MVC will use FluentValidation to validate objects that are passed in to controller actions by the model binding infrastructure. 
 
 To enable MVC integration, you'll need to add a reference to the `FluentValidation.Mvc5` assembly (available through the FluentValidation.Mvc5 NuGet packages). 
 
