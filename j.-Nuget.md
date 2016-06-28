@@ -7,6 +7,14 @@ The core FluentValidation assembly available either for .NET 4.0/4.5 or as a por
 Install-Package FluentValidation
 ```
 
+### FluentValidation.AspNetCore
+Integration for ASP.NET Core MVC. 
+
+```
+Install-Package FluentValidation.AspNetCore
+```
+
+
 ### FluentValidation.Mvc5
 Integration for ASP.NET MVC 5
 
@@ -23,9 +31,9 @@ Install-Package FluentValidation.WebApi
 
 ## Signed Packages 
 
-Signed binaries are also available if you need them using the following packages. Note that these are considered legacy, and will likely go away with the next major release of FluentValidation. 
+Older versions of FluentValidation (prior to 6.4) are available as signed packages too. Note that these are considered legacy and will not be updated going forward:
 
 * FluentValidation-Signed
 * FluentValidation.Mvc5-signed
 
-As an alternative, please use the unsigned package in conjunction with the StrongNamer package: https://www.nuget.org/packages/StrongNamer/ ...which will automatically sign any unsigned nuget packages. 
+As an alternative to using the signed packages, please use the unsigned package in conjunction with the StrongNamer package: https://www.nuget.org/packages/StrongNamer/ ...which will automatically sign any unsigned nuget packages. 
