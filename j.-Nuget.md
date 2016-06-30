@@ -11,7 +11,7 @@ Install-Package FluentValidation
 Integration for ASP.NET Core MVC. 
 
 ```
-Install-Package FluentValidation.AspNetCore
+Install-Package FluentValidation.AspNetCore -pre
 ```
 
 
