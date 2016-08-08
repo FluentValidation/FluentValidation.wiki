@@ -52,3 +52,27 @@ Below is a list of all the error message resource names that you can customize.
 - notnull_error
 - predicate_error
 - regex_error
+
+## Removing Localization Assemblies
+
+By default, the FluentValidation packages includes localized satellite assemblies for each supported language. If you don't want to include all of these in your project, then you can add a post-build step to remove the languages that you don't want included. 
+
+```xml
+<Target Name="AfterPackage" AfterTargets="CopyAllFilesToSingleFolderForPackage" />
+
+<ItemGroup>
+    <FluentValidationExcludedCultures Include="cs;da;de;es;fa;fi;fr;it;ko;mk;nl;pl;pt;ru;sv;tr;zh-CN">
+        <InProject>false</InProject>
+    </FluentValidationExcludedCultures>
+</ItemGroup>
+
+<Target Name="RemoveTranslationsAfterBuild" AfterTargets="AfterBuild">
+    <RemoveDir Directories="@(FluentValidationExcludedCultures->'$(OutputPath)%(Filename)')" />
+</Target>
+
+<Target Name="RemoveTranslationsAfterPackage" AfterTargets="AfterPackage">
+    <RemoveDir Directories="@(FluentValidationExcludedCultures->'$(_PackageTempDir)\$(OutputPath)%(Filename)')" />
+</Target>
+```
+
+Add the above code at the end of the `.csproj` before the closing `</Project>`. Just add or remove cultures from `FluentValidationExcludedCultures` item as you see fit.
