@@ -1,10 +1,17 @@
 ## NuGet Packages are available
 
 ### FluentValidation
-The core FluentValidation assembly available either for .NET 4.0/4.5 or as a portable class library for Silverlight and Windows Phone 8.1 
+The core FluentValidation assembly available either for .NET 4.0/4.5 or as a portable class library.
 
 ```
 Install-Package FluentValidation
+```
+
+### FluentValidation.Mvc5
+Integration for ASP.NET MVC 5
+
+```
+Install-Package FluentValidation.Mvc5
 ```
 
 ### FluentValidation.AspNetCore
@@ -12,14 +19,6 @@ Integration for ASP.NET Core MVC.
 
 ```
 Install-Package FluentValidation.AspNetCore -pre
-```
-
-
-### FluentValidation.Mvc5
-Integration for ASP.NET MVC 5
-
-```
-Install-Package FluentValidation.Mvc5
 ```
 
 ### FluentValidation.WebApi
