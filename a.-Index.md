@@ -1,5 +1,3 @@
-See [[Index|a. Index]]
-
 ## Documentation table of contents
 - [[Creating a Validator Class|b. Creating a Validator]]
   * [[Chaining Validators|b. Creating a Validator#chaining-validators-for-the-same-property]]  
