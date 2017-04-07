@@ -2,7 +2,7 @@
 
 As of version 6.4, FluentValidation provides integration with ASP.NET Core. 
 
-ASP.NET Core integration is very similar to the MVC 5 integration, with a few differences. Firstly, you need to reference the `FluentValidation.AspNetCore` dll (available via nuget) rather than FluentValidation.MVC. 
+ASP.NET Core integration is very similar to the [[MVC 5 integration|h. ASP.NET MVC 5 integration]], with a few differences. Firstly, you need to reference the `FluentValidation.AspNetCore` dll (available via nuget) rather than FluentValidation.MVC. 
 
 Configuration of FluentValidation for .NET core can be done in the application startup routine by calling the `AddFluentValidation` extension method, which is available off the `AddMvc` configuration method (requires the FluentValidation.AspNetCore namespace to be imported):
 
