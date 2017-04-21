@@ -1,5 +1,7 @@
 ## Localization
 
+**Note** Localization has changed in 7.0. The documentation below is for the 6.4x releases. Updated documentation will be provided soon. 
+
 Out of the box, FluentValidation provides translations for the default validation messages in several languages. 
 
 You can also use the `WithLocalizedMessage` method to specify a localized error message for a single validation rule or you can set the global `ResourceProviderType` if you want to replace FluentValidation's default errors with your own localized messages.
