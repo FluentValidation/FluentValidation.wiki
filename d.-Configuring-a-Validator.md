@@ -39,7 +39,7 @@ It is also possible to use your own custom arguments in the validation message. 
 ```csharp
 //Using static values in a custom message:
 RuleFor(customer => x.Surname).NotNull().WithMessage(customer => string.Format("This message references some constant values: {0} {1}", "hello", 5));
-//Result would be "This message references some static values: hello 5"
+//Result would be "This message references some constant values: hello 5"
 
 //Referencing other property values:
 RuleFor(customer => customer.Surname)
@@ -68,10 +68,10 @@ Now the error message would be *'Last name' must not be empty.*
 Note that this only replaces the name of the property in the error message. When you inspect the Errors collection on the `ValidationResult`, this error will still be associated with a property called `Surname`. 
 If you want to completely rename the property, you can use the `OverridePropertyName` method instead.
 
-Property name resolution is also pluggable. By default, the name of the property extracted from the MemberExpression passed to RuleFor. If you want change this logic, you can set the `PropertyNameResolver` property on the `ValidatorOptions` class:
+Property name resolution is also pluggable. By default, the name of the property extracted from the MemberExpression passed to RuleFor. If you want change this logic, you can set the `DisplayNameResolver` property on the `ValidatorOptions` class:
 
 ```csharp
-ValidatorOptions.PropertyNameResolver = (type, member) => {
+ValidatorOptions.DisplayNameResolver = (type, member) => {
   if(member != null) {
      return member.Name + "Foo";
   }
