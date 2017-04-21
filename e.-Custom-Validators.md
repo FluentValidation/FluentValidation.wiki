@@ -49,11 +49,11 @@ We need to modify our extension method slightly to use a different overload of t
 ```csharp
 public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T, TElement>(this IRuleBuilder<T, IList<TElement>> ruleBuilder, int num) {
 
-		return ruleBuilder.Must((rootObject, list, context) => {
-			context.MessageFormatter.AppendArgument("MaxElements", num);
-			return list.Count < num;
-		})
-		.WithMessage("{PropertyName} must contain fewer than {MaxElements} items.");
+  return ruleBuilder.Must((rootObject, list, context) => {
+    context.MessageFormatter.AppendArgument("MaxElements", num);
+    return list.Count < num;
+  })
+  .WithMessage("{PropertyName} must contain fewer than {MaxElements} items.");
 }
 ```
 
@@ -64,14 +64,14 @@ The resulting message will now be  `'Pets' must contain fewer than 10 items.` We
 ```csharp
 public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T, TElement>(this IRuleBuilder<T, IList<TElement>> ruleBuilder, int num) {
 
-		return ruleBuilder.Must((rootObject, list, context) => {
-				context.MessageFormatter
-					.AppendArgument("MaxElements", num)
-					.AppendArgument("TotalElements", list.Count);
+  return ruleBuilder.Must((rootObject, list, context) => {
+    context.MessageFormatter
+      .AppendArgument("MaxElements", num)
+      .AppendArgument("TotalElements", list.Count);
 
-			return list.Count < num;
-		})
-		.WithMessage("{PropertyName} must contain fewer than {MaxElements} items. The list contains {TotalElements} element");
+    return list.Count < num;
+  })
+  .WithMessage("{PropertyName} must contain fewer than {MaxElements} items. The list contains {TotalElements} element");
 }
 ```
 
@@ -116,16 +116,16 @@ Note that the error message to use is specified in the constructor. The simplest
 
 To use the new custom validator you can call `SetValidator` when defining a validation rule. 
 
-```
+```csharp
 public class PersonValidator : AbstractValidator<Person> {
     public PersonValidator() {
-       RuleFor(person => person.Pets).SetValidator(new ListCountValidator(10));
+       RuleFor(person => person.Pets).SetValidator(new ListCountValidator<Pet>(10));
     }
 }
 ```
 
 As with the first example, you can wrap this in an extension method to make the syntax nicer:
-```
+```csharp
 public static class MyValidatorExtensions {
    public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T, TElement>(this IRuleBuilder<T, IList<TElement>> ruleBuilder, int num) {
       return ruleBuilder.SetValidator(new ListCountValidator<TElement>(num));
@@ -135,10 +135,10 @@ public static class MyValidatorExtensions {
 
 ...which can then be chained like any other validator:
 
-```
+```csharp
 public class PersonValidator : AbstractValidator<Person> {
     public PersonValidator() {
-       RuleFor(person => person.Pets).MustContainFewerThanTenItems();
+       RuleFor(person => person.Pets).ListMustContainFewerThan(10);
     }
 }
 ```
