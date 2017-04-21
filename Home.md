@@ -29,7 +29,6 @@ IList<ValidationFailure> failures = results.Errors;
 
 ## Documentation table of contents
 See [[Index|a. Index]]
-- [[FAQ - Frequently Asked Questions|z. FAQ]]
 - [[Creating a Validator Class|b. Creating a Validator]] || [[Chaining Validators|b. Creating a Validator#chaining-validators-for-the-same-property]]  
   * [[Validation Results|b. Creating a Validator#validation-results]] || [[Throwing Exceptions|b. Creating a Validator#throwing-exceptions]]
   * **Re-using Validators**: [[on Complex Properties|b. Creating a Validator#complex-properties]] || and [[on Nested Collections|b. Creating a Validator#collections]]
