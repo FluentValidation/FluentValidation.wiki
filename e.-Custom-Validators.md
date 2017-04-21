@@ -158,19 +158,4 @@ public class PersonValidator : AbstractValidator<Person> {
    }
 }
 ```
-
-Note that Custom is really only designed for complex validation scenarios. Most of the time, the same result can be achieved with much cleaner code by using the PredicateValidator which also allows you to easily write custom validation logic while still maintaining the in-line method chaining. For example:
-
-```
-public class PersonValidator : AbstractValidator<Person> {
-   public PersonValidator() {
-      RuleFor(person => person.Pets).Must(HaveFewerThanTenPets).WithMessage("More than 9 pets is not allowed");
-   }
-
-   private bool HaveFewerThanTenPets(IList<Pet> pets) {
-      return pets.Count < 10;
-   }
-}
-```
-
-This appreoach has been deprecated as of 7.0. 
+This approach has been deprecated as of 7.0. 
