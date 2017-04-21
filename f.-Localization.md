@@ -1,6 +1,6 @@
-## Localization
-
 **Note** Localization has changed in 7.0. The documentation below is for the 6.4x releases. Updated documentation will be provided soon. 
+
+## Localization
 
 Out of the box, FluentValidation provides translations for the default validation messages in several languages. 
 
