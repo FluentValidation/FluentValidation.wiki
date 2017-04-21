@@ -48,6 +48,8 @@ Of course, if all you want to do is replace this message for a single use of a v
 ## Contributing Languages
 If you'd like to contribute a translation of FluentValidation's default messages, then I'd be very grateful! Please open a pull request that adds a language file to the project and I'll happily merge it in. The current language files are located here: https://github.com/JeremySkinner/FluentValidation/tree/master/src/FluentValidation/Resources/Languages
 
+The default English messages are stored here: https://github.com/JeremySkinner/FluentValidation/blob/master/src/FluentValidation/Resources/Languages/EnglishLanguage.cs
+
 ## Disabling Built-in Localization (7.0 and above only)
 You can completely disable FluentValidation's support for localization, which will force the default English messages to be used, regardless of the thread's CurrentUICulture. This can be done in your application's startup routine by calling into the static `ValidatorOptions` class:
 
