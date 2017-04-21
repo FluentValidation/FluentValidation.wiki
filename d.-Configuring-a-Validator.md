@@ -34,24 +34,21 @@ Used only in the Length validator:
 
 For a complete list of error message placeholders see the the [[Built in Validators|c. Built In Validators]] page. Each built in validator has its own supported placeholders. 
 
-It is also possible to use your own custom arguments in the validation message. These can either be static values or references to other properties on the object being validated:
+It is also possible to use your own custom arguments in the validation message. These can either be static values or references to other properties on the object being validated. This can be done by using the overload of WithMessage that takes a lambda expression, and then passing the values to string.Format or by using string interpolation. 
 
 ```csharp
 //Using static values in a custom message:
-RuleFor(customer => x.Surname).NotNull().WithMessage("This message references some static values: {0} {1}", "hello", 5);
+RuleFor(customer => x.Surname).NotNull().WithMessage(customer => string.Format("This message references some constant values: {0} {1}", "hello", 5));
 //Result would be "This message references some static values: hello 5"
 
 //Referencing other property values:
 RuleFor(customer => customer.Surname)
   .NotNull()
-  .WithMessage("This message references some other properties: Forename: {0} Discount: {1}", 
-    customer => customer.Forename, 
-    customer => customer.Discount
-  );
+  .WithMessage(customer => $"This message references some other properties: Forename: {customer.Forename} Discount: {customer.Discount}");
 //Result would be: "This message references some other properties: Forename: Jeremy Discount: 100"
 ```
 
-If you want to override all of FluentValidation's default error messages, check out FluentValidation's support for [Localization](Localization.md).
+If you want to override all of FluentValidation's default error messages, check out FluentValidation's support for  [[Localization|f. Localization]].
 
 ## Overriding the Default Property Name
 
