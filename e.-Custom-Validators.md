@@ -8,7 +8,7 @@ For these examples, we'll imagine a scenario where you want to create a reusable
 The simplest way to implement a custom validator is by using the `Must` method, which internally uses the `PredicateValidator`. 
 
 Imagine we have the following class:
-```
+```csharp
 public class Person {
   public IList<Pet> Pets {get;set;} = new List<Pet>();
 }
@@ -16,7 +16,7 @@ public class Person {
 
 To ensure our list property contains fewer than 10 items, we could do this:
 
-```
+```csharp
 public class PersonValidator:AbstractValidator<Person> { 
   public PersonValidator() {
    RuleFor(x => x.Pets).Must(list => list.Count <= 10).WithMessage("The list must contain fewer than 10 items");
@@ -26,7 +26,7 @@ public class PersonValidator:AbstractValidator<Person> {
 
 To make this logic reusable, we can wrap it an extension method that acts upon any `List<T>` type. 
 
-```
+```csharp
 public static class MyCustomValidators {
   public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T, TElement>(this IRuleBuilder<T, IList<TElement>> ruleBuilder, int num) {
 	return ruleBuilder.Must(list => list.Count < num).WithMessage("The list contains too many items");
@@ -46,7 +46,7 @@ We can extend the above example to include a more useful error message. At the m
 
 We need to modify our extension method slightly to use a different overload of the `Must` method, one that accepts a `PropertyValidatorContext` instance. This context provides additional information and methods we can use when performing validation:
 
-```
+```csharp
 public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T, TElement>(this IRuleBuilder<T, IList<TElement>> ruleBuilder, int num) {
 
 		return ruleBuilder.Must((rootObject, list, context) => {
@@ -61,7 +61,7 @@ Note that the overload of Must that we're using now accepts 3 parameters: the ro
 
 The resulting message will now be  `'Pets' must contain fewer than 10 items.` We could even extend this further to include the number of elements that the list contains like this:
 
-```
+```csharp
 public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T, TElement>(this IRuleBuilder<T, IList<TElement>> ruleBuilder, int num) {
 
 		return ruleBuilder.Must((rootObject, list, context) => {
