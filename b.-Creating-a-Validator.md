@@ -106,13 +106,13 @@ This throws a `ValidationException` which contains the error messages in the Err
 ## Collections
 You can use the `RuleForEach` method to apply the same rule to multiple items in a collection:
 
-```
+```csharp
 public class Person {
   public List<string> AddressLines {get;set;} = new List<string>();
 }
 ```
 
-```
+```csharp
 public class PersonValidator : AbstractValidator<Person> {
   public PersonValidator() {
     RuleForEach(x => x.AddressLines).NotNull();
