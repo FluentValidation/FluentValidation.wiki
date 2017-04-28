@@ -103,6 +103,24 @@ This throws a `ValidationException` which contains the error messages in the Err
 
 **Note** `ValidateAndThrow` is an extension method, so you must have the FluentValidation namespace imported for this method to be available. 
 
+## Collections
+You can use the `RuleForEach` method to apply the same rule to multiple items in a collection:
+
+```
+public class Person {
+  public List<string> AddressLines {get;set;} = new List<string>();
+}
+```
+
+```
+public class PersonValidator : AbstractValidator<Person> {
+  public PersonValidator() {
+    RuleForEach(x => x.AddressLines).NotNull();
+  }
+}
+```
+The above rule will run a NotNull check against each item in the AddressLines collection. 
+
 ## Complex Properties
 
 Validators can be re-used for complex properties. For example, imagine you have two classes, Customer and Address:
