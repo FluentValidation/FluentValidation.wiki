@@ -3,6 +3,7 @@
   * [[Chaining Validators|b. Creating a Validator#chaining-validators-for-the-same-property]]  
   * [[Validation Results|b. Creating a Validator#validation-results]]
   * [[Throwing Exceptions|b. Creating a Validator#throwing-exceptions]]
+  * [[Validating Collections|b. Creating a Validator#collections]]
   * [[Re-using validators on Complex Properties|b. Creating a Validator#complex-properties]] 
   * [[Re-using validators on Nested Collections|b. Creating a Validator#collections]]
   * [[Rule Sets|b. Creating a Validator#rulesets]]
