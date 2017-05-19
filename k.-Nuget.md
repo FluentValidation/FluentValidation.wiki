@@ -1,7 +1,7 @@
 ## NuGet Packages are available
 
 ### FluentValidation
-The core FluentValidation assembly available either for .NET 4.0/4.5 or as a portable class library.
+The core FluentValidation assembly is available available either a netstandard1.0 library, or as a net45 library.
 
 ```
 Install-Package FluentValidation
