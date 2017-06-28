@@ -144,7 +144,7 @@ Notes: Only valid on types that implement IComparable<T>
 ## Predicate Validator
 (Also known as "Must")
 
-Description: Passes the value of the specified property into a custom delegate that can perform custom validation logic on the value
+Description: Passes the value of the specified property into a delegate that can perform custom validation logic on the value
 
 Example:
 ```
@@ -152,9 +152,10 @@ RuleFor(customer => customer.Surname).Must(surname => surname == "Foo");
 ```
 
 Example error: The specified condition was not met for 'Surname' 
+
 String format args:
-{PropertyName} = The name of the property being validated
-{PropertyValue} = The current value of the property
+* {PropertyName} = The name of the property being validated
+* {PropertyValue} = The current value of the property
 
 Note that there is an additional overload for Must that also accepts an instance of the parent object being validated. This can be useful if you want to compare the current property with another property from inside the predicate:
 
