@@ -75,9 +75,39 @@ public static IRuleBuilderOptions<T, IList<TElement>> ListMustContainFewerThan<T
 }
 ```
 
-## Writing a Custom Property Validator
+## Using a Custom rule
 
-In some cases where your custom logic is very complex, you may wish to move the custom logic into a separate class. This can be done by writing a class that inherits from the abstract `PropertyValidator`. We can recreate the above example using a custom PropertyValidator implementation like this:
+If you need more control of the validation process than is available with `Must`, you can write a custom rule using the `Custom` method. This method allows you to manually create the `ValidationFailure` instance associated with the validation error. Usually, the framework does this for you, so it is more verbose than using `Must`. 
+
+
+```csharp
+public class PersonValidator:AbstractValidator<Person> { 
+  public PersonValidator() {
+   RuleFor(x => x.Pets).Custom((list, context) => { 
+     if(list.Count > 10) {
+       context.AddFailure("The list must contain 10 items or fewer");
+     } 
+   });
+  }
+}
+
+The advantage of this approach is that it allows you to return multiple errors for the same rule (by calling the `context.AddFailure` method multiple times). In the above example, the property name in the generated error will be inferred as "Pets", although this could be overridden by calling a different overload of AddFailure:
+
+```
+context.AddFailure("SomeOtherProperty", "The list must contain 10 items or fewer");
+// Or you can instantiate the ValidationFailure directly:
+context.AddFailure(new ValidationFailure("SomeOtherProperty", "The list must contain 10 items or fewer");
+
+As before, this could be wrapped in an extension method to simplify the consuming code. 
+
+```
+## Writing a Custom, reusable Property Validator
+
+In some cases where your custom logic is very complex, you may wish to move the custom logic into a separate class. This can be done by writing a class that inherits from the abstract `PropertyValidator` (this is how all of FluentValidation's built-in rules are defined). 
+
+This is an advanced technique that is usually unnecessary - the `Must` and `Custom` methods explained above are usually more appropriate.  
+
+We can recreate the above example using a custom PropertyValidator implementation like this:
 
 
 ```csharp
@@ -158,4 +188,4 @@ public class PersonValidator : AbstractValidator<Person> {
    }
 }
 ```
-This approach has been deprecated as of 7.0. 
+This approach has been deprecated as of 7.0. It is instead recommended to use `RuleFor(x => x).Custom((x, context) => ... )` as detailed above.
