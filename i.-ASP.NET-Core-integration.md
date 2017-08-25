@@ -1,42 +1,149 @@
-## Integration with ASP.NET Core
+## Integration with ASP.NET Core MVC
 
-As of version 6.4, FluentValidation provides integration with ASP.NET Core. 
+FluentValidation can be integrated with Asp.NET Core. Once enabled, MVC will use FluentValidation to validate objects that are passed in to controller actions by the model binding infrastructure. The ASP.NET Core integration is very similar to the [[MVC 5 integration|h. ASP.NET MVC 5 integration]], with a few differences. 
 
-ASP.NET Core integration is very similar to the [[MVC 5 integration|h. ASP.NET MVC 5 integration]], with a few differences. Firstly, you need to reference the `FluentValidation.AspNetCore` dll (available via nuget) rather than FluentValidation.MVC. 
+To enable MVC integration, you'll need to add a reference to the `FluentValidation.AspNetCore` assembly (available through the FluentValidation.AspNetCore NuGet packages). 
 
-Configuration of FluentValidation for .NET core can be done in the application startup routine by calling the `AddFluentValidation` extension method, which is available off the `AddMvc` configuration method (requires the FluentValidation.AspNetCore namespace to be imported):
+Once installed, you'll need to configure FluentValidation in your app's Startup class by calling the `AddFluentValidation` extension method inside the `ConfigureServices` method (which requires a `using FluentValidation.AspNetCore` at the top of the file)
 
-```
-public void ConfigureServices(IServiceCollection services)
-{
+
+```csharp
+public void ConfigureServices(IServiceCollection services) {
     services.AddMvc(setup => {
       //...mvc setup...
     }).AddFluentValidation();
 }
 ```
 
-With ASP.NET MVC5 integration, the default way of associating validators with their underlying model types was using the `ValidatorAttribute`. This is still possible with the ASP.NET Core integration, but the default and recommended method is to use ASP.NET Core's built-in IoC container. 
+In order for ASP.NET to discover your validators, they must be registered iwth the services collection. You can either do this by calling the `AddTransient` method for each of your validators... 
 
-You can use the AddFromAssemblyContaining method to automatically register all validators with the ServiceProvider.
+
+```csharp
+public void ConfigureServices(IServiceCollection services) {
+    services.AddMvc(setup => {
+      //...mvc setup...
+    }).AddFluentValidation();
+    
+    services.AddTransient<IValidator<Person>, PersonValidator>();
+    //etc
+}
+```
+
+...or by using the AddFromAssemblyContaining method to automatically register all validators within a particular assembly.
 
 ```
 services.AddMvc()
-  .AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<MyValidator>());
+  .AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<PersonValidator>());
 ```
 
-...alternatively you can use the `RegisterValidatorsFromAssemblyContaining(type)` or `RegisterValidatorsFromAssembly(Assembly)` methods.
+This example assumes that the PersonValidator is defined to validate a class called `Person`:
 
-If you still want to use attributes (or another custom validator factory), you can use the `ValidatorFactory` property of the configuration:
+```csharp
+public class Person {
+	public int Id { get; set; }
+	public string Name { get; set; }
+	public string Email { get; set; }
+	public int Age { get; set; }
+}
+ 
+public class PersonValidator : AbstractValidator<Person> {
+	public PersonValidator() {
+		RuleFor(x => x.Id).NotNull();
+		RuleFor(x => x.Name).Length(0, 10);
+		RuleFor(x => x.Email).EmailAddress();
+		RuleFor(x => x.Age).InclusiveBetween(18, 60);
+	}
+}
+```
 
+
+We can use the Person class within our controller and associated view:
+
+```csharp
+public class PeopleController : Controller {
+	public ActionResult Create() {
+		return View();
+	}
+ 
+	[HttpPost]
+	public IActionResult Create(Person person) {
+ 
+		if(! ModelState.IsValid) { // re-render the view when validation failed.
+			return View("Create", person);
+		}
+		
+		Save(person); //Save the person to the database, or some other logic 
+ 
+		TempData["notice"] = "Person successfully created";
+		return RedirectToAction("Index");
+ 
+	}
+}
 ```
-services.AddMvc().AddFluentValidation(fv=> {
-    fv.ValidatorFactoryType = typeof(AttributedValidatorFactory);
-});
+
+...and here's the corresponding view (using Razor):
+
+```html
+@model Person
+
+<div asp-validation-summary="ModelOnly"></div>
+
+<form asp-action="Create">
+  Id: <input asp-for="Id" /> <span asp-validation-for="Id"></span>
+  <br />
+  Name: <input asp-for="Name" /> <span asp-validation-for="Name"></span>
+  <br />
+  Email: <input asp-for="Email" /> <span asp-validation-for="Email"></span>
+  <br />
+  Age: <input asp-for="Age" /> <span asp-validation-for="Age"></span>
+  
+  <br /><br />
+  <input type="submit" value="submtit" />
+</form>
 ```
+
+Now when you post the form, MVC's model-binding infrastructure will validate the `Person` object with the `PersonValidator`, and add the validation results to ModelState.
+
+## IValidatableObject
+
+FluentValidation is compatible with the `IValidatableObject` interface. If your model object implements this interface, the `Validate` method on your model will be invoked after FluentValidation has run, in the same way as when working with default ASP.NET Validation Attributes. Note that this is only supported for the root-level model object. If child properties also implement IValidatableObject, their Validate methods will not be invoked.  
+
+## Clientside Validation
+
+FluentValidation is a server-side framework, and does not provide any client-side validation directly. However, it can provide metadata that can be applied to the generated HTML elements that can be used by a client-side framework such as jQuery Validate, in the same way that ASP.NET's default validation attributes.
+
+Note that not all rules defined in FluentValidation will work with ASP.NET's client-side validation. For exmaple any rules defined using a condition (with When/Unless), custom validators, or calls to `Must` will not run on the client side. Nor will any rules in a `RuleSet` (although this can be changed - see the section below on "RuleSet for client-side messages"). The following validators are supported on the client:
+
+* NotNull/NotEmpty
+* Matches (regex)
+* InclusiveBetween (range)
+* CreditCard
+* Email
+* EqualTo (cross-property equality comparison)
+* MaxLength
+* MinLength
+* Length 
+
+## Manual validation
+
+Sometimes you may want to manually validate an object in a MVC project. In this case, the validation results can be copied to MVC's modelstate dictionary:
+
+```csharp
+public ActionResult DoSomething() {
+  var customer = new Customer();
+  var validator = new CustomerValidator();
+  var results = validator.Validate(customer);
+
+  results.AddToModelState(ModelState, null);
+  return View();
+}
+```
+
+The AddToModelState method is implemented as an extension method, and requires a using statement for the FluentValidation namespace. Note that the second parameter is an optional model name, which will cause property names in the ModelState to be prefixed (eg a call to AddToModelState(ModelState, "Foo") will generate property names of "Foo.Id" and "Foo.Name" etc rather than just "Id" or "Name")
 
 ## Validator customization
 
-The downside of using this automatic integration is that you don’t have access to the validator directly which means that you don’t have as much control over the validation processes compared to running the validator manually.
+The downside to using this automatic integration is that you don’t have access to the validator directly which means that you don’t have as much control over the validation processes compared to running the validator manually.
 
 You can use the CustomizeValidatorAttribute to configure how the validator will be run. For example, if you want the validator to only run for a particular ruleset then you can specify that ruleset name by attributing the parameter that is going to be validated:
 
@@ -74,11 +181,11 @@ var result = validator.Validate(customer, properties: new[] { "Surname", "Forena
 You can further customize this process by using an interceptor. An interceptor has to implement the IValidatorInterceptor interface from the FluentValidation.Mvc namespace:
 
 ```csharp
-public interface IValidatorInterceptor {
-    ValidationContext BeforeMvcValidation(ControllerContext controllerContext, ValidationContext validationContext);
- 
-    ValidationResult AfterMvcValidation(ControllerContext controllerContext, ValidationContext validationContext, ValidationResult result);
+public interface IValidatorInterceptor	{
+  ValidationContext BeforeMvcValidation(ControllerContext controllerContext, ValidationContext validationContext);
+  ValidationResult AfterMvcValidation(ControllerContext controllerContext, ValidationContext validationContext, ValidationResult result);
 }
+
 ```
 
 This interface has two methods – BeforeMvcValidation and AfterMvcValidation. If you implement this interface in your validator classes then these methods will be called as appropriate during the MVC validation pipeline.
@@ -90,22 +197,22 @@ Likewise, AfterMvcValidation occurs after validation has occurs. This time, we a
 As well as implementing this interface directly in a validator class, we can also implement it externally, and specify the interceptor by using a CustomizeValidatorAttribute on an action method parameter:
 
 ```csharp
-public IActionResult Save([CustomizeValidator(Interceptor=typeof(MyCustomerInterceptor))] Customer cust) {
+public ActionResult Save([CustomizeValidator(Interceptor=typeof(MyCustomerInterceptor))] Customer cust) {
  //...
 }
 ```
 
-In this case, the interceptor has to be a class that implements IValidatorInterceptor and has a public, parameterless constructor. The advantage of this approach is that your validators don’t have to be in an assembly that directly references AspNetCore directly.
+In this case, the interceptor has to be a class that implements IValidatorInterceptor and has a public, parameterless constructor. The advantage of this approach is that your validators don’t have to be in an assembly that directly references System.Web.Mvc.
 
 Note that this is considered to be an advanced scenario. Most of the time you probably won’t need to use an interceptor, but the option is there if you want it.
 
-## Specifying a RuleSet for client-side messages
+## Specifying a RuleSet for client-side messages (added in 7.2) 
 
 If you’re using rulesets alongside ASP.NET MVC, then you’ll notice that by default FluentValidation will only generate client-side error messages for rules not part of any ruleset. You can instead specify that FluentValidation should generate clientside rules from a particular ruleset by attributing your controller action with a RuleSetForClientSideMessagesAttribute:
 
 ```
 [RuleSetForClientSideMessages("MyRuleset")]
-public IActionResult Index() {
+public ActionResult Index() {
    return View(new PersonViewModel());
 }
 ```
