@@ -1,8 +1,8 @@
 ## Using a Validator Factory with an Inversion of Control Container
 
-**NOTE:** If you're using FluentValidation with ASP.NET Core, the process of creating a custom validator factory is unnecessary as it's already built-in. See the [[ASP.NET Core documentation for details|i. ASP.NET Core integration]] .
+**NOTE:** If you're using FluentValidation with ASP.NET Core, the process of creating a custom validator factory is unnecessary as IoC support is already built-in. See the [[ASP.NET Core documentation for details|i. ASP.NET Core integration]] .
 
-When using FluentValidation's ASP.NET MVC integration you may wish to use an Inversion of Control container to instantiate your validators. This can be achieved by writing a custom Validator Factory. 
+When using FluentValidation's ASP.NET MVC 5 integration you may wish to use an Inversion of Control container to instantiate your validators. This can be achieved by writing a custom Validator Factory. 
 
 The IValidatorFactory interface defines the contract for validator factories. 
 
