@@ -18,7 +18,7 @@ Install-Package FluentValidation.Mvc5
 Integration for ASP.NET Core MVC. 
 
 ```
-Install-Package FluentValidation.AspNetCore -pre
+Install-Package FluentValidation.AspNetCore
 ```
 
 ### FluentValidation.WebApi
