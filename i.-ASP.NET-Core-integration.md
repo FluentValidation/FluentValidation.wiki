@@ -104,9 +104,33 @@ public class PeopleController : Controller {
 
 Now when you post the form, MVC's model-binding infrastructure will validate the `Person` object with the `PersonValidator`, and add the validation results to ModelState.
 
-## IValidatableObject
+## Compatibility with the built-in Validation (as of v7.3) 
 
-FluentValidation is compatible with the `IValidatableObject` interface. If your model object implements this interface, the `Validate` method on your model will be invoked after FluentValidation has run, in the same way as when working with default ASP.NET Validation Attributes. Note that this is only supported for the root-level model object. If child properties also implement IValidatableObject, their Validate methods will not be invoked.  
+By default, after FluentValidation is executed then any other validator providers will also have a chance to execute as well. This means you can mix FluentValidation with DataAnnotations attributes (or any other ASP.NET ModelValidatorProvider implementation). 
+
+If you want to disable this behaviour so that FluentValidation is the only validation library that executes, you can set the `RunDefaultMvcValidationAfterFluentValidationExecutes` to false in your application startup routine:
+
+```
+services.AddMvc().AddFluentValidation(fv => {
+ fv.RunDefaultMvcValidationAfterFluentValidationExecutes = false;
+});
+```
+
+*Note* If you do set `RunDefaultMvcValidationAfterFluentValidationExecutes` to false then support for `IValidatableObject` will also be disabled. 
+
+## Implicit vs Explicit Child Property Validation (as of v7.3)
+
+When validating complex object graphs, by default you must explicitly specify any child validators for complex properties by using `SetValidator` ([see the section on validating complex properties](https://github.com/JeremySkinner/FluentValidation/wiki/b.-Creating-a-Validator#complex-properties))
+
+When running an ASP.NET MVC application, you can also optionally enable implicit validation for child properties. When this is enabled, instead of having to specify child validators using `SetValidator`, MVC's validation infrastructure will recursively attempt to automatically find validators for each property. This can be done by setting `ImplicitlyValidateChildProperties` to true:
+
+```
+services.AddMvc().AddFluentValidation(fv => {
+ fv.ImplicitlyValidateChildProperties = true;
+});
+```
+
+Note that if you enable this behaviour you should not use `SetValidator` for child properties, or the validator will be executed twice. 
 
 ## Clientside Validation
 
