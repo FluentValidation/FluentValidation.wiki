@@ -31,7 +31,7 @@ public void ConfigureServices(IServiceCollection services) {
 
 ...or by using the AddFromAssemblyContaining method to automatically register all validators within a particular assembly.
 
-```
+```csharp
 services.AddMvc()
   .AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<PersonValidator>());
 ```
@@ -110,7 +110,7 @@ By default, after FluentValidation is executed then any other validator provider
 
 If you want to disable this behaviour so that FluentValidation is the only validation library that executes, you can set the `RunDefaultMvcValidationAfterFluentValidationExecutes` to false in your application startup routine:
 
-```
+```csharp
 services.AddMvc().AddFluentValidation(fv => {
  fv.RunDefaultMvcValidationAfterFluentValidationExecutes = false;
 });
@@ -124,7 +124,7 @@ When validating complex object graphs, by default you must explicitly specify an
 
 When running an ASP.NET MVC application, you can also optionally enable implicit validation for child properties. When this is enabled, instead of having to specify child validators using `SetValidator`, MVC's validation infrastructure will recursively attempt to automatically find validators for each property. This can be done by setting `ImplicitlyValidateChildProperties` to true:
 
-```
+```csharp
 services.AddMvc().AddFluentValidation(fv => {
  fv.ImplicitlyValidateChildProperties = true;
 });
@@ -230,11 +230,11 @@ In this case, the interceptor has to be a class that implements IValidatorInterc
 
 Note that this is considered to be an advanced scenario. Most of the time you probably won’t need to use an interceptor, but the option is there if you want it.
 
-## Specifying a RuleSet for client-side messages (added in 7.2) 
+## Specifying a RuleSet for client-side messages (as of v7.2) 
 
 If you’re using rulesets alongside ASP.NET MVC, then you’ll notice that by default FluentValidation will only generate client-side error messages for rules not part of any ruleset. You can instead specify that FluentValidation should generate clientside rules from a particular ruleset by attributing your controller action with a RuleSetForClientSideMessagesAttribute:
 
-```
+```csharp
 [RuleSetForClientSideMessages("MyRuleset")]
 public ActionResult Index() {
    return View(new PersonViewModel());
