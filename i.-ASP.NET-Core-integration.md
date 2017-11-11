@@ -104,7 +104,7 @@ public class PeopleController : Controller {
 
 Now when you post the form, MVC's model-binding infrastructure will validate the `Person` object with the `PersonValidator`, and add the validation results to ModelState.
 
-## Compatibility with the built-in Validation (as of v7.3) 
+## Compatibility with ASP.NET's built-in Validation (as of v7.3) 
 
 By default, after FluentValidation is executed then any other validator providers will also have a chance to execute as well. This means you can mix FluentValidation with DataAnnotations attributes (or any other ASP.NET ModelValidatorProvider implementation). 
 
