@@ -6,7 +6,7 @@ To define a set of validation rules for a particular object, you will need to cr
 
 For example, imagine that you have a Customer class:
 
-```
+```csharp
 public class Customer {
   public int Id { get; set; }
   public string Surname { get; set; }
@@ -277,9 +277,3 @@ validator.Validate(person, ruleSet: "default,MyRuleSet")
 ```
 
 This would execute rules in the MyRuleSet set, and those rules not in any ruleset.
-
-## A note on performance
-
-Instantiation of validators is an expensive process due to the expression tree compilation and parsing within the RuleFor definitions. Because of this, it's recommended that you use validator instances as singletons- once instantiated they should be cached and reused, rather than being instantiated multiple times. Validators do not contain any shared state, so it should also be safe to reuse them in multithreaded scenarios too. 
-
-The best approach to caching the validator instances would be to use an IoC container (eg, StructureMap) to manage the instance lifecycles. 
