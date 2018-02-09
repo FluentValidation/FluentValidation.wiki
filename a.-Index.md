@@ -13,8 +13,8 @@
   * [[NotEqual Validator|c. Built In Validators#notequal-validator]]
   * [[Equal Validator|c. Built In Validators#equal-validator]]
   * [[Length Validator|c. Built In Validators#length-validator]]
-  * MaxLength validator
-  * MinLength validator
+  * [[MaxLength validator|c. Built In Validators#maxlength-validator]]
+  * [[MinLength validator|c. Built In Validators#minlength-validator]]
   * [[Less Than Validator|c. Built In Validators#less-than-validator]] 
   * [[Less Than Or Equal Validator|c. Built In Validators#less-than-or-equal-validator]]
   * [[Greater Than Validator|c. Built In Validators#greater-than-validator]] 
