@@ -217,3 +217,17 @@ Example error: 'Email' is not a valid email address.
 String format args: 
 * {PropertyName} = The name of the property being validated
 * {PropertyValue} = The current value of the property
+
+### Credit Card Validator
+
+### Enum Validator
+
+### Empty Validator
+
+### Null Validator
+
+### ExclusiveBetween Validator
+
+### InclusiveBetween Validator
+
+### ScalePrecision Validator
