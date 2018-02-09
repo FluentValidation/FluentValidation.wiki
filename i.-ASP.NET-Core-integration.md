@@ -200,6 +200,15 @@ var customer = new Customer();
 var result = validator.Validate(customer, properties: new[] { "Surname", "Forename" });
 ```
 
+You can also use the CustomizeValidatorAttribute to skip validation for a particular type. This is useful for if you need to validate a type manually (for example, if you want to perform async validation then you'll need to instantiate the validator manually and call ValidateAsync as MVC's validation pipeline is not asynchronous).
+
+```csharp
+public ActionResult Save([CustomizeValidator(Skip=true)] Customer cust) {
+  // ...
+}
+```
+
+
 ## Validator Interceptors
 
 You can further customize this process by using an interceptor. An interceptor has to implement the IValidatorInterceptor interface from the FluentValidation.Mvc namespace:
