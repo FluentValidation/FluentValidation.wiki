@@ -161,3 +161,19 @@ public class PersonValidator : AbstractValidator<Person> {
    }
 }
 ```
+
+### Dependent Rules 
+
+By default, all rules in FluentValidation are separate and cannot influence one another. This is intentional and necessary for asynchronous validation to work. However, there may be some cases where you want to ensure that some rules are only executed after another has completed. You can use `DependentRules` to do this. 
+
+To use DependentRules, call the `DependentRules` method at the end of the rule that you want others to depend on. This method accepts a lambda expression inside which you can define other rules that will be executed only if the first rule passes:
+
+```
+RuleFor(x => x.Surname).NotNull().DependentRules(() => {
+  RuleFor(x => x.Forename).NotNull();
+});
+```
+
+Here the rule against Forename will only be run if the Surname rule passes. 
+
+_Jeremy's note_: Personally I do not particularly like using DependentRules as I feel it's fairly hard to read, especially with a complex set of rules. In many cases, it can be simpler to use `When` conditions to prevent rules from running in certain situations. Even though this can sometimes mean more duplication, it is often easier to read. 
