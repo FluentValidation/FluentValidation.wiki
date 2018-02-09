@@ -34,7 +34,7 @@
   * [[Overriding the default error message|d. Configuring a Validator#overriding-the-default-error]] 
   * [[Overriding the default property name|d. Configuring a Validator#overriding-the-default-property-name]]
   * [[Specifying a condition with When/Unless|d. Configuring a Validator#user-content-specifying-a-condition-with-whenunless]]
-  * Dependent Rules
+  * [[Dependent Rules|d. Configuring a Validator#dependent-rules]]
 - [[Custom Validators|e. Custom Validators]]
   * [[Using the Predicate validator|e. Custom Validators#using-the-predicate-validator]]
   * [[Using a Custom Validator|e. Custom Validators#using-a-custom-validator]]
