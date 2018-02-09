@@ -61,7 +61,7 @@ String format args:
 * {PropertyValue} = The current value of the property
 
 ## Length Validator
-Description: Ensures that the length of a particular string property is within the specified range. However, it doesn't ensure that the string property isn't null.
+Ensures that the length of a particular string property is within the specified range. However, it doesn't ensure that the string property isn't null.
 
 Example:
 ```csharp
@@ -75,6 +75,37 @@ String format args:
 * {MaxLength} = Maximum length
 * {TotalLength} = Number of characters entered
 * {PropertyValue} = The current value of the property
+
+## MaxLength Validator
+Ensures that the length of a particular string property is no longer than the specified value. 
+
+Example:
+```csharp
+RuleFor(customer => customer.Surname).MaximumLength(250); //must be 250 chars or fewer
+```
+Example error: The length of 'Surname' must be 250 characters or fewer. You entered 251 characters.
+Note: Only valid on string properties.
+String format args: 
+* {PropertyName} = The name of the property being validated
+* {MaxLength} = Maximum length
+* {TotalLength} = Number of characters entered
+* {PropertyValue} = The current value of the property
+
+## MinLength Validator
+Ensures that the length of a particular string property is longer than the specified value. 
+
+Example:
+```csharp
+RuleFor(customer => customer.Surname).MinimumLength(10); //must be 10 chars or more
+```
+Example error: The length of 'Surname' must be at least 10 characters. You entered 20 characters.
+Note: Only valid on string properties.
+String format args: 
+* {PropertyName} = The name of the property being validated
+* {MinLength} = Minimum length
+* {TotalLength} = Number of characters entered
+* {PropertyValue} = The current value of the property
+
 
 ## Less Than Validator
 Description: Ensures that the value of the specified property is less than a particular value (or less than the value of another property) 
