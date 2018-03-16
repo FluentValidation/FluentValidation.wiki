@@ -251,3 +251,12 @@ public ActionResult Index() {
    return View(new PersonViewModel());
 }
 ```
+
+You can also use the `SetRulesetForClientsideMessages` extension method within your controller action (you must have the FluentValidation.Mvc namespace imported):
+
+```csharp
+public ActionResult Index() {
+   ControllerContext.SetRulesetForClientsideMessages("MyRuleset");
+   return View(new PersonViewModel());
+}
+```
