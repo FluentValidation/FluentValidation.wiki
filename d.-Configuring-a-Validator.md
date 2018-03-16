@@ -177,3 +177,27 @@ RuleFor(x => x.Surname).NotNull().DependentRules(() => {
 Here the rule against Forename will only be run if the Surname rule passes. 
 
 _Jeremy's note_: Personally I do not particularly like using DependentRules as I feel it's fairly hard to read, especially with a complex set of rules. In many cases, it can be simpler to use `When` conditions to prevent rules from running in certain situations. Even though this can sometimes mean more duplication, it is often easier to read. 
+
+### Root Context Data
+
+For advanced users, it's possible to pass arbitrary data into the validation pipeline that can be accessed from within custom property validators. This is particularly useful if you need to make a conditional decision based on arbitrary data not available within the object being validated, as validators are stateless. 
+
+The `RootContextData` property is a `Dictionary<string, object>` available on the `ValidationContext`.:
+
+```
+var instanceToValidate = new Person();
+var context = new ValidationContext<Person>(person);
+context.RootContextData["MyCustomData"] = "Test"; 
+var validator = new PersonValidator();
+validator.Validate(context);
+```
+
+The RootContextData can then be accessed inside any custom property validators, as well as calls to `Custom`:
+
+```
+RuleFor(x => x.Surname).Custom((x, context) => {
+  if(context.ParentContext.RootContextData.ContainsKey("MyCustomData")) {
+    context.AddFailure("My error message");
+  }
+});
+```
