@@ -90,6 +90,10 @@ public class PeopleController : Controller {
 
 Now when you post the form MVC’s `DefaultModelBinder` will validate the Person object using the `FluentValidationModelValidatorProvider`.
 
+*Note for advanced users* When validators are executed using this automatic integration, the [[RootContextData|d. Configuring a Validator#root-context-data]] contain an entry called `InvokedByMvc` with a value set to true, which can be used within custom validators to tell whether a validator was invoked automatically by MVC, or manually. 
+
+## Clientside Validation
+
 Note that FluentValidation will also work with ASP.NET MVC's client-side validation, but not all rules are supported. For example, any rules defined using a condition (with When/Unless), custom validators, or calls to Must will not run on the client side. The following validators are supported on the client:
 
 * NotNull/NotEmpty
