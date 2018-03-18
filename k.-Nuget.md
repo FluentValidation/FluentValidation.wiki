@@ -7,22 +7,21 @@ The core FluentValidation assembly is available available either a netstandard1.
 Install-Package FluentValidation
 ```
 
-### FluentValidation.Mvc5
-Integration for ASP.NET MVC 5
-
-```
-Install-Package FluentValidation.Mvc5
-```
-
 ### FluentValidation.AspNetCore
 Integration for ASP.NET Core MVC. 
 
 ```
 Install-Package FluentValidation.AspNetCore
 ```
+### FluentValidation.Mvc5
+Integration for legacy ASP.NET MVC 5 projects.
+
+```
+Install-Package FluentValidation.Mvc5
+```
 
 ### FluentValidation.WebApi
-Integration for ASP.NET Web API 2
+Integration for legacy ASP.NET Web API 2 projects.
 
 ```
 Install-Package FluentValidation.WebApi
