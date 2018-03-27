@@ -15,7 +15,7 @@ public void ConfigureServices(IServiceCollection services) {
 }
 ```
 
-In order for ASP.NET to discover your validators, they must be registered iwth the services collection. You can either do this by calling the `AddTransient` method for each of your validators... 
+In order for ASP.NET to discover your validators, they must be registered with the services collection. You can either do this by calling the `AddTransient` method for each of your validators... 
 
 
 ```csharp
