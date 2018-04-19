@@ -277,3 +277,5 @@ validator.Validate(person, ruleSet: "default,MyRuleSet")
 ```
 
 This would execute rules in the MyRuleSet set, and those rules not in any ruleset.
+
+** Note ** The `Validate` method that takes a ruleset is an extension method so you must have the `FluentValidation` namespace imported for it to show up.
