@@ -230,7 +230,7 @@ Error: 'Product Name' must not be empty.
 
 You can optionally include or exclude certain items in the collection from being validated by using the Where method:
 
-```
+```csharp
  RuleFor(x => x.Orders).SetCollectionValidator(new OrderValidator())
         .Where(x => x.Cost != null);
 ```
@@ -241,7 +241,7 @@ RuleSets allow you to group validation rules together which can be executed toge
 
 For example, let’s imagine we have 3 properties on a Person object (Id, Surname and Forename) and have a validation rule for each. We could group the Surname and Forename rules together in a “Names” RuleSet:
 
-```
+```csharp
  public class PersonValidator : AbstractValidator<Person> {
   public PersonValidator() {
      RuleSet("Names", () => {
@@ -256,7 +256,7 @@ For example, let’s imagine we have 3 properties on a Person object (Id, Surnam
 
 Here the two rules on Surname and Forename are grouped together in a “Names” RuleSet. We can invoke only these rules by passing a ruleSet parameter to the Validate extension method (note that this must be a named parameter as this overload has several options available).
 
-```
+```csharp
 var validator = new PersonValidator();
 var person = new Person();
 var result = validator.Validate(person, ruleSet: "Names");
@@ -266,13 +266,13 @@ This allows you to break down a complex validator definition into smaller segmen
 
 Additionally, you can execute multiple rulesets by using a comma-separated list of strings:
 
-```
+```csharp
 validator.Validate(person, ruleSet: "Names,MyRuleSet,SomeOtherRuleSet")
 ```
 
 ...and you can also include rules not in any ruleset by specifying a ruleset of "default":
 
-```
+```csharp
 validator.Validate(person, ruleSet: "default,MyRuleSet")
 ```
 
