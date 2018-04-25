@@ -129,10 +129,10 @@ Description: Ensures that the value of the specified property is less than or eq
 Example:
 ```csharp
 //Less than a particular value
-RuleFor(customer => customer.CreditLimit).LessThanOrEqual(100);
+RuleFor(customer => customer.CreditLimit).LessThanOrEqualTo(100);
 
 //Less than another property
-RuleFor(customer => customer.CreditLimit).LessThanOrEqual(customer => customer.MaxCreditLimit);
+RuleFor(customer => customer.CreditLimit).LessThanOrEqualTo(customer => customer.MaxCreditLimit);
 ```
 Example error: 'Credit Limit' must be less than or equal to 100.
 Notes: Only valid on types that implement IComparable<T>
@@ -161,10 +161,10 @@ Description: Ensures that the value of the specified property is greater than or
 Example:
 ```csharp
 //Greater than a particular value
-RuleFor(customer => customer.CreditLimit).GreaterThanOrEqual(1);
+RuleFor(customer => customer.CreditLimit).GreaterThanOrEqualTo(1);
 
 //Greater than another property
-RuleFor(customer => customer.CreditLimit).GreaterThanOrEqual(customer => customer.MinimumCreditLimit);
+RuleFor(customer => customer.CreditLimit).GreaterThanOrEqualTo(customer => customer.MinimumCreditLimit);
 ```
 Example error: 'Credit Limit' must be greater than or equal to 1.
 Notes: Only valid on types that implement IComparable<T>
