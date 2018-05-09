@@ -262,9 +262,9 @@ var person = new Person();
 var result = validator.Validate(person, ruleSet: "Names");
 ```
 
-This allows you to break down a complex validator definition into smaller segments that can be executed in isolation.
+This allows you to break down a complex validator definition into smaller segments that can be executed in isolation. If you call `Validate` without passing a ruleset then only rules not in a RuleSet will be executed. 
 
-Additionally, you can execute multiple rulesets by using a comma-separated list of strings:
+You can execute multiple rulesets by using a comma-separated list of strings:
 
 ```csharp
 validator.Validate(person, ruleSet: "Names,MyRuleSet,SomeOtherRuleSet")
@@ -277,5 +277,11 @@ validator.Validate(person, ruleSet: "default,MyRuleSet")
 ```
 
 This would execute rules in the MyRuleSet set, and those rules not in any ruleset.
+
+You can force all rules to be executed regardless of whether or not they're in a ruleset by specifying a ruleset of "*":
+
+```csharp
+validator.Validate(person, ruleSet: "*")
+```
 
 ** Note ** The `Validate` method that takes a ruleset is an extension method so you must have the `FluentValidation` namespace imported with a `using` statment in order to use it. 
