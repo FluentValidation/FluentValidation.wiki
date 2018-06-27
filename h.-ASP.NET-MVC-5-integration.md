@@ -1,1 +1,1 @@
-[This page has moved](https://fluentvalidation.net/aspnet/#asp-net-mvc-5)
+[This page has moved](https://fluentvalidation.net/aspnet.html#asp-net-mvc-5)
